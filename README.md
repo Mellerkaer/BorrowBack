@@ -2,7 +2,7 @@
 
 BorrowBack er en lokal Python-applikation, der holder styr på personlige udlån til venner,
 familie og bekendte. Brugeren kan registrere genstande, se forsinkede udlån, markere ting som
-returneret og følge statistik over udlånen.
+returneret, redigere oplysninger og slette udlån.
 
 ## Problemet og formålet
 
@@ -17,8 +17,7 @@ Projektet er udviklet som en individuel eksamensapplikation og til én primær b
 - Søgning i alle udlån
 - Returnering med gemt returneringsdato
 - Redigering og bekræftet sletning
-- Prioriteret oversigt over forsinkede udlån
-- Gennemsigtig punktberegning for prioriteten
+- Forsinkede udlån vises først efter prioritet, forsinkelseslængde og værdi
 
 ## Teknologier
 
@@ -44,7 +43,6 @@ BorrowBack/
 ├── tests/
 ├── data/
 ├── README.md
-├── EXAM_GUIDE.md
 └── pyproject.toml
 ```
 
@@ -97,7 +95,7 @@ Point beregnes af `priority_score` i `borrowback/reminders.py`:
 - Normal prioritet: 20 point
 - Høj prioritet: 40 point
 - Forsinket udlån: 50 point plus op til 100 ekstra point for forsinkelsesdage
-- Værdi: 1 point per påbegyndt 500 kr., maksimalt 30 point
+- Værdi: 1 point per hele 500 kr., maksimalt 30 point
 
 Den samlede beregning er:
 
@@ -105,7 +103,8 @@ Den samlede beregning er:
 prioritetspoint + forsinkelsespoint + værdipoint
 ```
 
-Forklaringen af pointene vises direkte i brugerfladen.
+Dashboardet bruger pointene til at sortere forsinkede udlån. Selve pointfordelingen vises ikke
+i brugerfladen.
 
 ## Tests og kvalitet
 
